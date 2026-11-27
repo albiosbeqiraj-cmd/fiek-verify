@@ -1,0 +1,7 @@
+Flask
+Flask-WTF
+python-dotenv
+requests
+reportlab
+qrcode[pil]
+pytest
