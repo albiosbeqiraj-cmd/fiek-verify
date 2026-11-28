@@ -48,7 +48,7 @@ Check dependencies:
 
 Initial development environment configured.
 
-Live Compellio Registry integration is pending.
+Compellio Registry smoke test passed. Application integration is pending.
 
 ## Disclaimer
 
