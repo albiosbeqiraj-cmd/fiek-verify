@@ -5,3 +5,4 @@ requests
 reportlab
 qrcode[pil]
 pytest
+waitress

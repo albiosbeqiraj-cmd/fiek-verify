@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Certificate Verification - FIEK Verify{% endblock %}
+{% block content %}
+<section>
+    <h1>Certificate verification</h1>
+    {% if result.status == 'registered' %}
+        <p>Certificate record verified against Compellio.</p>
+        <dl>
+            <dt>Participant</dt><dd>{{ result.certificate.participant_name }}</dd>
+            <dt>Workshop</dt><dd>{{ result.certificate.event }}</dd>
+            <dt>Issuer</dt><dd>{{ result.certificate.issuer }}</dd>
+            <dt>Issued on</dt><dd>{{ result.certificate.issued_on }}</dd>
+            <dt>Certificate ID</dt><dd>{{ result.certificate.public_id }}</dd>
+            <dt>Original PDF SHA-256</dt><dd><code>{{ result.certificate.pdf_sha256 }}</code></dd>
+        </dl>
+        <h2>Check your PDF</h2>
+        <p>Select the certificate PDF to compare it with the registered fingerprint.
+           Your browser checks the file locally.</p>
+        <label for="certificate-file">Certificate PDF</label>
+        <input id="certificate-file" type="file" accept=".pdf,application/pdf"
+               data-sha256="{{ result.certificate.pdf_sha256 }}" disabled>
+        <p id="file-result" role="status"></p>
+        <noscript>Enable JavaScript to compare the PDF in your browser.</noscript>
+        <script src="{{ url_for('static', filename='verify.js') }}" defer></script>
+    {% elif result.status == 'not_found' %}
+        <p>No certificate was found for this ID.</p>
+    {% elif result.status == 'inconsistent' %}
+        <p>The certificate record could not be confirmed against Compellio.</p>
+    {% else %}
+        <p>Registry verification is currently unavailable.</p>
+    {% endif %}
+</section>
+{% endblock %}
