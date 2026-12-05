@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Organizer Dashboard - FIEK Verify{% endblock %}
+{% block content %}
+<section class="dashboard">
+    <h1>Organizer Dashboard</h1>
+    <article>
+        <h2>Issue a certificate</h2>
+        <form method="post" action="{{ url_for('main.issue') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="participant_name">Participant name</label>
+            <input id="participant_name" name="participant_name" maxlength="100"
+                   value="{{ request.form.get('participant_name', '') }}" required>
+            <label for="event">Workshop name</label>
+            <input id="event" name="event" maxlength="150"
+                   value="{{ request.form.get('event', '') }}" required>
+            <label for="issued_on">Issue date</label>
+            <input id="issued_on" name="issued_on" type="date"
+                   value="{{ request.form.get('issued_on', today) }}" required>
+            <button type="submit">Issue certificate</button>
+        </form>
+    </article>
+    <article>
+        <h2>Certificate records</h2>
+        {% for certificate in certificates %}
+            <p>
+                {{ certificate.participant_name }} &middot; {{ certificate.event }}
+                {% if certificate.status == 'registered' %}
+                    <a href="{{ url_for('main.download_certificate', public_id=certificate.public_id) }}">Download PDF</a>
+                    <a href="{{ url_for('main.verify', public_id=certificate.public_id) }}">Verify</a>
+                {% else %}
+                    &middot; {{ certificate.status | capitalize }} ({{ certificate.public_id }})
+                {% endif %}
+            </p>
+            {% if certificate.status in ('pending', 'uncertain') %}
+                <form method="post"
+                      action="{{ url_for('main.reconcile', public_id=certificate.public_id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <label for="tar-{{ certificate.public_id }}">Compellio TAR ID</label>
+                    <input id="tar-{{ certificate.public_id }}" name="tar_id" maxlength="255" required>
+                    <button type="submit">Recover registration</button>
+                </form>
+            {% endif %}
+        {% else %}
+            <p>No certificates issued yet.</p>
+        {% endfor %}
+    </article>
+</section>
+{% endblock %}

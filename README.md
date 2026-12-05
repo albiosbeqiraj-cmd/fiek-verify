@@ -46,9 +46,11 @@ Check dependencies:
 
 ## Project Status
 
-Initial development environment configured.
+The application issues certificates, registers their fingerprints with
+Compellio, and verifies them from a public page.
 
-Compellio Registry smoke test passed. Application integration is pending.
+For HTTPS, persistent storage, and a cross-device smoke test, see the
+[hosted pilot setup](docs/hosted-pilot.md).
 
 ## Disclaimer
 
