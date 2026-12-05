@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Organizer Login - FIEK Verify{% endblock %}
+
+{% block content %}
+
+<section class="login-card">
+
+    <span class="tag">Restricted Access</span>
+
+    <h1>Organizer Login</h1>
+
+    <p>Sign in to manage digital certificates.</p>
+
+    <form method="POST" action="{{ url_for('main.login') }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label for="username">Username</label>
+
+        <input id="username"
+               name="username"
+               type="text"
+               autocomplete="username"
+               required>
+
+        <label for="password">Password</label>
+
+        <input id="password"
+               name="password"
+               type="password"
+               autocomplete="current-password"
+               required>
+
+        <button type="submit">Sign in</button>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}FIEK Verify - Digital Certificates{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <span class="tag">BlockJump Kosovo 2026</span>
+
+    <h1>Digital certificates.<br>Verifiable integrity.</h1>
+
+    <p>
+        Issue and verify digital workshop certificates
+        using Compellio Registry, QR codes and SHA-256
+        document fingerprints.
+    </p>
+
+    <a class="button" href="{{ url_for('main.login') }}">
+        Organizer Portal
+    </a>
+</section>
+
+<section class="features">
+    <article>
+        <h2>Registry-backed</h2>
+        <p>Certificate metadata registered with Compellio.</p>
+    </article>
+
+    <article>
+        <h2>QR Verification</h2>
+        <p>Access a certificate's public verification record.</p>
+    </article>
+
+    <article>
+        <h2>Document Integrity</h2>
+        <p>Compare PDF fingerprints using SHA-256.</p>
+    </article>
+</section>
+
+{% endblock %}
